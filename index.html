@@ -8,6 +8,8 @@
 <meta property="og:url" content="https://runlab-lol-open.github.io/taipei-marathon/">
 <meta property="og:description" content="從前半馬成績看全馬達標率與掉速路段，對照半馬起跑等待時間，回放早上 8 點 20 分的南京路口人流。">
 <meta property="og:image" content="https://runlab-lol-open.github.io/taipei-marathon/preview.png">
+<meta name="theme-color" media="(prefers-color-scheme:light)" content="#f3f4fa">
+<meta name="theme-color" media="(prefers-color-scheme:dark)" content="#111318">
 <meta name="twitter:card" content="summary_large_image">
 
 <style>
@@ -219,6 +221,131 @@ footer{margin-top:40px;font-size:13px;color:var(--dim)}
 .tm .audit{border-left:4px solid var(--p0);padding-block:8px}.audit summary{font-weight:700;line-height:1.6;padding:10px 0}
 #traffic .flowbox h2{margin-top:0}.tm .grid2{margin-bottom:20px}.tm .muted{line-height:1.6}
 @media(max-width:650px){.tm .tiles{grid-template-columns:1fr 1fr}.tm .tiles .card{padding:12px}.tm .big{font-size:25px}.tm .card,.flowbox{padding:12px}.tm .grid2{grid-template-columns:1fr}.brand small{font-size:11px}.tm .tip{white-space:normal;max-width:85%}.tm .chart text{font-size:10px}}
+</style>
+<style>
+/* Material Design 3 外觀。只管樣式，不含資料；放在所有樣式最後面。 */
+:root{
+--md-primary:light-dark(#1b5fae,#a8c8ff);--md-on-primary:light-dark(#fff,#003062);
+--md-primary-container:light-dark(#d6e3ff,#0a4786);--md-on-primary-container:light-dark(#001b3d,#d6e3ff);
+--md-secondary-container:light-dark(#dae2f9,#3e4759);--md-on-secondary-container:light-dark(#131c2b,#dae2f9);
+--md-surface:light-dark(#f3f4fa,#111318);--md-card:light-dark(#fff,#1d2024);--md-bar:light-dark(#fff,#191c20);--md-high:light-dark(#e7e8ee,#2d3036);
+--md-on:light-dark(#191c20,#e2e2e9);--md-on-variant:light-dark(#43474e,#c4c6d0);
+--md-outline:light-dark(#74777f,#8e9099);--md-outline-variant:light-dark(#c9ccd6,#43474e);
+--md-e1:0 1px 2px rgb(0 0 0/.22),0 1px 3px 1px rgb(0 0 0/.08);--md-e2:0 1px 2px rgb(0 0 0/.24),0 2px 6px 2px rgb(0 0 0/.1);
+--bg:var(--md-surface);--panel:var(--md-card);--ink:var(--md-on);--dim:var(--md-on-variant);--line:var(--md-outline-variant);
+--cds-chart-grid:light-dark(#e6e8ef,#33363c);--cds-surface-popover:var(--md-high);--cds-shadow-popover:var(--md-e2);--cds-radius:16px;
+--sans:Roboto,"Noto Sans TC","PingFang TC",system-ui,sans-serif;--tabs:64px}
+html{scroll-padding-top:calc(var(--tabs) + 12px)}
+body{font-size:16px;line-height:1.7;letter-spacing:.01em}
+/* 頂部列與分頁 */
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px;padding-block:0;font-size:20px;font-weight:500;letter-spacing:0}
+.brand small{float:none!important;font-size:13px;font-weight:400}
+nav{background:var(--md-bar);border:0;box-shadow:var(--md-e1)}
+nav .wrap{gap:0;padding-block:0}
+nav a{position:relative;display:flex;flex-direction:column;justify-content:center;height:var(--tabs);padding:0 8px;border:0;border-radius:0;color:var(--dim);font-size:15px;font-weight:500;line-height:1.35}
+nav a small{font-size:12px;color:inherit}
+nav a[aria-current]{background:none;color:var(--md-primary)}
+nav a[aria-current]::after{content:"";position:absolute;bottom:0;left:50%;width:72px;max-width:80%;height:3px;border-radius:3px 3px 0 0;background:var(--md-primary);transform:translateX(-50%)}
+/* 按下與滑過的回饋層 */
+nav a,button,summary,.end a{-webkit-tap-highlight-color:transparent;transition:background-color .15s,box-shadow .15s}
+@media(hover:hover){nav a:hover,summary:hover{background-color:color-mix(in srgb,var(--md-primary) 8%,transparent)}}
+nav a:active,summary:active{background-color:color-mix(in srgb,var(--md-primary) 14%,transparent)}
+:is(a,button,select,summary,input):focus-visible{outline:3px solid var(--md-primary)!important;outline-offset:2px}
+nav a:focus-visible{outline-offset:-4px!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* 字級 */
+.cap{display:inline-block;margin:20px 0 12px;padding:4px 12px;border-radius:8px;background:var(--md-secondary-container);color:var(--md-on-secondary-container);font-size:13px;font-weight:500;letter-spacing:.02em}
+main>section>div>.cap:first-child{margin-top:0}
+.tm h1,#traffic h1{font-size:clamp(28px,3.6vw,40px);font-weight:600!important;line-height:1.3;letter-spacing:0}
+.tm h2,#traffic h2,#first90 .nfChart h2,#traffic #junction .jTitle{font-size:20px;font-weight:600;line-height:1.45;letter-spacing:0}
+#first90>h2{font-size:24px}
+.tm .big{font-size:36px;font-weight:500!important;letter-spacing:-.01em}
+.tm .muted,.tm .note{line-height:1.65}
+#traffic .cap+h2{margin-top:4px}
+#traffic .jAnalysis h2,#traffic .flowbox h2{margin:0 0 12px}
+/* 卡片 */
+.tm .card,.flowbox,.tm .audit,#traffic #junction .jPanel,#traffic .jAnalysis{border:0;border-radius:16px;background:var(--md-card);box-shadow:var(--md-e1);padding:20px}
+.tm .tiles .card{box-shadow:none;background:var(--md-primary-container);color:var(--md-on-primary-container)}
+.tm .tiles .card .muted{color:inherit;opacity:.86}
+.tm .audit,.flowbox{margin:20px 0}
+.tm .audit{padding:4px 20px}
+/* 展開列 */
+summary{display:flex;align-items:center;gap:12px;list-style:none;min-height:48px;border-radius:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:9px;height:9px;margin:-4px 6px 0 auto;border:solid var(--dim);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}
+details[open]>summary::after{transform:rotate(225deg);margin-top:4px}
+#traffic summary{color:var(--md-primary);font-weight:500;line-height:1.5;padding:8px 0}
+.audit summary{font-weight:600}
+/* 選單：外框式欄位 */
+.tm select,#traffic #junction select{appearance:none;-webkit-appearance:none;min-height:48px;padding:0 32px 0 14px;border:1px solid var(--md-outline);border-radius:8px;background-color:transparent;color:var(--ink);font:500 15px var(--sans);
+background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(-45deg,transparent 50%,var(--dim) 50%);background-size:6px 6px;background-repeat:no-repeat;background-position:right 18px center,right 12px center}
+.tm select option{background:var(--md-card);color:var(--ink)}
+#first90 .nf-controls{top:var(--tabs);gap:12px 8px;padding:12px 0;background:var(--md-card);border-color:var(--line)}
+#first90 label{font-size:12px;font-weight:500}
+#first90 select{margin-top:4px;padding-left:12px}
+/* 分段按鈕 */
+#nfTargets,#traffic .seg{gap:0;border:1px solid var(--md-outline);border-radius:26px;overflow:hidden}
+#traffic .seg{display:inline-flex;flex-wrap:nowrap;margin:10px 0 14px}
+#first90 #nfTargets button,#traffic .seg button{border:0;border-radius:0;background:transparent;color:var(--ink);min-height:48px;font-weight:500;border-right:1px solid var(--md-outline)}
+#traffic .seg button{padding:0 28px}
+#first90 #nfTargets button:last-child,#traffic .seg button:last-child{border-right:0}
+#first90 #nfTargets [aria-pressed=true],#traffic .seg button[aria-pressed=true]{background:var(--md-secondary-container);color:var(--md-on-secondary-container);font-weight:700}
+#first90 #nfTargets button:focus-visible,#traffic .seg button:focus-visible{outline-offset:-4px!important}
+/* 小按鈕 */
+#first90 .nf-tools{flex-wrap:wrap;gap:8px}
+#first90 .nf-tools button,#traffic #junction .jTimes button{min-height:40px;padding:0 16px;border:1px solid var(--md-outline);border-radius:8px;background:transparent;color:var(--ink);font-weight:500;font-size:14px}
+#traffic #junction .jTimes{justify-content:flex-start;gap:8px}
+#traffic #junction .jTimes button{flex:1 1 auto}
+#traffic #junction .jTimes button[aria-pressed=true]{background:var(--md-secondary-container);border-color:transparent;color:var(--md-on-secondary-container)}
+#traffic #jJump,#traffic #junction #jPlay,.end .next{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;border-radius:24px;background:var(--md-primary);color:var(--md-on-primary);font-size:15px;font-weight:500;text-decoration:none}
+#traffic #junction #jPlay{padding:0 18px;white-space:nowrap}
+@media(hover:hover){#jJump:hover,#jPlay:hover,.end .next:hover{box-shadow:var(--md-e2)}#first90 .nf-tools button:hover,#traffic #junction .jTimes button:hover,#first90 #nfTargets button:not([aria-pressed=true]):hover,#traffic .seg button:not([aria-pressed=true]):hover{background:color-mix(in srgb,var(--md-primary) 8%,transparent)}}
+.end{border:0;justify-content:flex-end}
+/* 路線選擇卡 */
+#traffic #junction .jMap{border-radius:12px}
+#traffic #junction .jChoices button{padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:transparent;line-height:1.55}
+#traffic #junction .jChoices button[aria-pressed=true]{background:var(--md-secondary-container);color:var(--md-on-secondary-container);border-color:var(--md-primary);box-shadow:inset 0 0 0 1px var(--md-primary)}
+#traffic #junction .pin{min-height:44px;border-radius:12px;padding:4px 12px;font-weight:500}
+/* 滑桿 */
+#traffic #junction #jSlider{appearance:none;-webkit-appearance:none;height:44px;background:transparent}
+#jSlider::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:var(--md-secondary-container)}
+#jSlider::-moz-range-track{height:8px;border-radius:4px;background:var(--md-secondary-container)}
+#jSlider::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-7px;border:0;border-radius:50%;background:var(--md-primary);box-shadow:var(--md-e1)}
+#jSlider::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:var(--md-primary);box-shadow:var(--md-e1)}
+/* 圖表、長條與表格 */
+.bars>div>div,.bars i,.tm .bar,#first90 .nfBar b,#first90 .nfBar i,.tm .seg .pair div{border-radius:4px}
+.bars>div>div,#first90 .nfBar b,.tm .seg .pair div{background:var(--md-high)}
+#first90 button.nfBar{min-height:44px;border-radius:8px;background:transparent}
+#first90 button.nfBar:hover{background:color-mix(in srgb,var(--md-primary) 8%,transparent)}
+#nfPoint{padding:12px;border-radius:12px;background:var(--md-surface)}
+.tm th,.tm td{padding:9px 10px}
+.tm th,#traffic th{font-weight:500}
+.tm .scroll,#traffic .scroll{margin-bottom:12px}
+#traffic table:has(td.t) th{text-align:left}
+.tm .seg .pair{letter-spacing:0;white-space:nowrap}
+.tm .tip{border:0;border-radius:8px;padding:8px 12px}
+#traffic .scroll:has(#ktab),#traffic .scroll table{background:transparent}
+#traffic .flowbox th.name,#traffic .flowbox td.name{background:var(--md-card)}
+#traffic a,.tm a{color:var(--md-primary)}
+#traffic .end a,.end a.next{color:var(--md-on-primary)}
+#traffic #heat{border-radius:12px;box-shadow:0 0 0 6px #0b1433}
+@media(max-width:650px){
+.brand{min-height:56px;font-size:18px}
+.tm h1,#traffic h1{font-size:27px}
+.tm h2,#traffic h2,#first90 .nfChart h2,#traffic #junction .jTitle{font-size:18px}
+#first90>h2{font-size:21px}
+.tm .card,.flowbox,#traffic #junction .jPanel,#traffic .jAnalysis{padding:16px}
+.tm .audit{padding:4px 16px}
+.tm .tiles .card{padding:14px}.tm .big{font-size:27px}
+#first90 .nf-controls{gap:8px 5px;grid-template-columns:1.4fr 1fr 1fr 1fr}
+#first90 .nf-controls select{min-height:44px;font-size:13px;padding:0 16px 0 7px;background-position:right 9px center,right 4px center;background-size:5px 5px}
+#first90 #nfTargets button{font-size:14px;letter-spacing:0}
+#first90 .nf-tools button{padding:0 12px;font-size:13px}
+#traffic #junction #jPlay{padding:0 14px}
+#traffic #junction .jTimes button{padding:0 8px;font-size:13px}
+#traffic #junction select{padding-left:10px}
+}
+
 </style></head><body>
 <div class="wrap brand">臺北馬拉松分析報告 <small style="float:right;color:var(--dim)">2026.12.30</small></div>
 <nav aria-label="報告分頁"><div class="wrap">
@@ -273,10 +400,10 @@ footer{margin-top:40px;font-size:13px;color:var(--dim)}
 <p class="note">未完賽率＝未完賽 ÷（完賽＋未完賽）。2026 年為 331 ÷ 8,558，另有 862 人未起跑、102 筆待確認。歷年分類依計時紀錄判讀。</p>
  </div>
  <div class="card" id="c-weather" data-embeddable>
-<h2>氣溫較高的年份，未完賽率往往較高</h2>
+<h2>氣溫和未完賽率，看不出穩定關係</h2>
 <p class="muted">橫軸為起跑後六小時的測站均溫，縱軸為未完賽率。空心圓為 2026 年新聞報導的約略氣溫。</p>
   <div class="chart" data-draw="weather" data-source="yearly" role="img" aria-label="比賽日氣溫與未完賽率散點圖"></div>
-<p class="note">2019 年上午 7 時 30 分起跑，未完賽率最高。只有九屆資料，無法單獨辨別氣溫、起跑時間及關門規則的影響。</p>
+<p class="note">2019 年氣溫最高，未完賽率也最高，那年延到上午 7 時 30 分起跑。拿掉 2019 年，其餘八屆就看不出氣溫越高、未完賽越多。只有九屆資料，無法單獨辨別氣溫、起跑時間及關門規則的影響。</p>
  </div>
 </div>
 
@@ -302,7 +429,7 @@ footer{margin-top:40px;font-size:13px;color:var(--dim)}
 <p class="muted">僅比較有 5 與 10 公里紀錄的跑者，按這段配速分組。圖中顯示鳴槍後前七分鐘。</p>
   <div class="legend"><span><i style="background:var(--dash-c0)"></i>5:00 以內／公里</span><span><i style="background:var(--dash-c1)"></i>5:00–6:00</span><span><i style="background:var(--dash-c2)"></i>6:00–7:00</span><span><i style="background:var(--dash-c3)"></i>7:00 以上</span></div>
   <div class="chart" data-draw="delaydnf" data-source="delay_dnf" role="img" aria-label="起跑延遲分鐘與未完賽率，按前段配速分組"></div>
-<p class="note">每公里 6–7 分這組，延遲 1 至未滿 5 分鐘的各組約 6–8% 未完賽，延遲 6 至未滿 7 分鐘為 12.9%（258／1,999）。分區和年度差異也可能影響結果。</p>
+<p class="note">每公里 6–7 分這組，延遲 1 至未滿 5 分鐘的各組約 6–8% 未完賽，延遲 6 至未滿 7 分鐘為 12.9%（258／1,999）。但延遲不到 1 分鐘的也有 9.5%（89／934），並非越早出發就越低。分區和年度差異也可能影響結果。</p>
  </div>
 </div>
 
@@ -459,7 +586,7 @@ footer{margin-top:40px;font-size:13px;color:var(--dim)}
 <h2>起跑時間與未完賽率有何關聯？</h2>
   <p class="muted">起跑者依起跑延遲（每 2 分鐘一組）的未完賽率。</p>
   <div class="rows" data-draw="delaydnf" data-source="hm_delay_dnf"></div>
-<p class="note">鳴槍後 14 分鐘以上出發者的未完賽率約 5.7%，2 至未滿 4 分鐘出發者約 0.4%。各組配速及分區不同，無法把差距全歸因於等待。</p>
+<p class="note">鳴槍後 14 分鐘以上出發者的未完賽率約 5.7%，2 至未滿 4 分鐘出發者約 0.4%，最早兩分鐘內出發者約 1.5%。各組配速及分區不同，無法把差距全歸因於等待。</p>
  </div>
 </div>
 
@@ -980,7 +1107,7 @@ dash.draw('arch', el => {
 dash.draw('archtable', el => {
   el.replaceChildren();
   if (!ok('start_delay')) return;
-  const d = dash.data('start_delay').data.slice().sort((a, b) => a.year - b.year || (a.race < b.race ? 1 : -1));
+  const d = dash.data('start_delay').data.filter(r => r.race === '全馬').sort((a, b) => a.year - b.year || (a.race < b.race ? 1 : -1));
   for (const r of d) {
     const tr = document.createElement('tr'); tr.dataset.key = r.year + ',' + encodeURIComponent(r.race);
     for (const v of [r.year, r.gun ?? '—', d3.format(',')(r.finishers), ms(r.p50_s), ms(r.p75_s), ms(r.p90_s), ms(r.p95_s)]) { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); }
@@ -1356,9 +1483,9 @@ for(let i=0;i<N;i++){const a=y(F[i]||0),c=y(H[i]||0),x=l+i*cw,w=Math.max(1,cw-1)
 for(const m of[450,480,510])g+=`<text x="${l+(m-S)*cw}" y="${h-5}" text-anchor="middle">${fm(m)}</text>`;
 const x=l+74.5*cw;g+=`<line x1="${x}" x2="${x}" y1="${t-4}" y2="${h-b}" stroke="var(--ink)" stroke-dasharray="3 3"/><text x="${x}" y="12" text-anchor="middle" style="fill:var(--ink)">08:20 事發</text>`;
 s.innerHTML=g+'<rect x="'+(l+selected*cw)+'" y="'+t+'" width="'+cw+'" height="'+(h-b-t)+'" fill="none" stroke="var(--ink)" stroke-width="1.5"/>';s.onpointerdown=e=>document.dispatchEvent(new CustomEvent('jump-minute',{detail:Math.max(0,Math.min(N-1,Math.floor((e.clientX-s.getBoundingClientRect().left-l)/cw)))}))};
-document.addEventListener('cross-minute',e=>{selected=e.detail;say(selected);if(!s.closest('[hidden]'))drawF()});say(74);new ResizeObserver(drawF).observe(s);drawF()}
+document.addEventListener('cross-minute',e=>{selected=e.detail;say(selected);if(!s.closest('[hidden]'))drawF()});say(74);new ResizeObserver(()=>setTimeout(drawF)).observe(s);drawF()}
 
-const draw=()=>{drawBars();drawHeat()};new ResizeObserver(draw).observe(document.getElementById('traffic'));draw();
+const draw=()=>{drawBars();drawHeat()};new ResizeObserver(()=>setTimeout(draw)).observe(document.getElementById('traffic'));draw();
 }
 
 (()=>{
@@ -1575,7 +1702,7 @@ function render(){
  get('Rates').replaceChildren(...bands.map(([l,h])=>{
  const [n,k]=d[l+'-'+h].n;
  return bar(label(l,h),n,n+k,num(n)+'／'+num(n+k),l===a&&h===b,()=>{lo.value=l;hi.value=h;render()})}));
- get('Samples').innerHTML=ctx+'　<span class="nfLegend">達標 '+num(v)+'</span> ／ <span class="nfOther">未達標 '+num(q)+'</span> 人次。每公里用時，越往下越慢。';
+ get('Samples').innerHTML=ctx+'　<span class="nfLegend">達標 '+num(v)+'</span> ／ <span class="nfOther">未達標 '+num(q)+'</span> 人次。每公里用時，越往上越慢。';
  lines();
  const counts=r.fade[cut.selectedIndex];
  get('BreakTitle').textContent='③　哪一段首次掉速超過 '+cut.value+'？';
