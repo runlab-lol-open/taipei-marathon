@@ -4,6 +4,7 @@
 
 ## 全馬
 
+- [全馬賽況與十屆趨勢](https://runlab-lol-open.github.io/taipei-marathon/#full)　先看 2026 年完賽人數、完賽中位數、未完賽率與起跑等待。在趨勢圖上點選年份，或切到數字表查每屆跑進四小時的比例與人數。
 - [掉速試算器](https://runlab-lol-open.github.io/taipei-marathon/#budget)　選擇破三至破五的目標，輸入半程晶片時間，試算後半程能用多久。也可依預估掉速反推半程時間。
 - [後段進度](https://runlab-lol-open.github.io/taipei-marathon/#progressRun)　輸入 25、30、35 或 40 公里累計時間，比較同一分鐘過半程、到下一站也在同一分鐘的歷史達標率。
 - [達標與掉速的四張圖](https://runlab-lol-open.github.io/taipei-marathon/#first90)　調整年份、半程時間區間與掉速門檻。第一張圖可切換為只看完賽者。
@@ -12,7 +13,8 @@
 
 ## 半馬
 
-- [半馬分段試算](https://runlab-lol-open.github.io/taipei-marathon/#half)　比較晶片和槍聲目標，輸入 5、10 或 15 公里的累計時間，重算剩餘配速。歷史達標率以晶片成績計算。
+- [半馬賽況與兩屆對照](https://runlab-lol-open.github.io/taipei-marathon/#half)　先比較兩年起跑等待和晶片完賽表現。全體完賽者的破二率相差 4.5 個百分點，分段探索另看 10 公里用時相近的跑者。
+- [半馬分段試算](https://runlab-lol-open.github.io/taipei-marathon/#halfPlan)　比較晶片和槍聲目標，輸入 5、10 或 15 公里的累計時間，重算剩餘配速。歷史達標率以晶片成績計算。
 - [Auto Discovery 破二探索](https://runlab-lol-open.github.io/taipei-marathon/#halfDiscovery)　2025 與 2026 年同在 56 分鐘過 10 公里，破二率為何差了 14.5 個百分點？比較前兩段跑法，試算 5 公里感應時間對分組結果的影響。
 
 ## 賽道人流

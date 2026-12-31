@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>臺北馬拉松分析報告</title>
-<meta name="description" content="試算全馬與半馬目標、下載配速表、比較歷屆達標率，回放 2026 年早上 8 點 20 分的南京路口人流。">
+<meta name="description" content="回顧十屆臺北全馬的破四率、比較兩屆半馬的起跑等待與完賽時間，用分段成績試算配速，回放 08:20 的南京路口人流。">
 <link rel="canonical" href="https://runlab-lol-open.github.io/taipei-marathon/">
 <meta property="og:title" content="臺北馬拉松｜全馬、半馬與賽道人流">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://runlab-lol-open.github.io/taipei-marathon/">
-<meta property="og:description" content="試算全馬與半馬目標、下載配速表、比較歷屆達標率，回放 2026 年早上 8 點 20 分的南京路口人流。">
+<meta property="og:description" content="回顧十屆臺北全馬的破四率、比較兩屆半馬的起跑等待與完賽時間，用分段成績試算配速，回放 08:20 的南京路口人流。">
 <meta property="og:image" content="https://runlab-lol-open.github.io/taipei-marathon/preview.png">
 <meta name="theme-color" media="(prefers-color-scheme:light)" content="#f3f4fa">
 <meta name="theme-color" media="(prefers-color-scheme:dark)" content="#111318">
@@ -515,6 +515,110 @@ background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gr
 #nfFinished{appearance:auto;width:18px;height:18px;accent-color:var(--md-primary)}
 #halfPlan .rgActions button{border:1px solid var(--md-outline);font-size:14px;color:var(--md-primary)}
 #halfPlan .rgActions button.rgPrimary{background:var(--md-primary);color:var(--md-on-primary)}
+/* Report openings, structured for reading before the split calculators. */
+.tm .reportTop,.tm .chartHead{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tm .reportTop{margin:-6px 0 10px}
+.reportTop .cap{margin:0}
+.reportTop a,.reportLink{font-size:14px;font-weight:600;color:var(--md-primary);text-decoration:none}
+.reportTop a{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding-inline:5px}
+.reportTop a:hover,.reportLink:hover{text-decoration:underline}
+.reportTop svg{height:18px;width:18px}
+.tm .reportTitle{line-height:1.35;letter-spacing:-.015em;text-wrap:balance}
+.tm .reportLead{max-width:52em;margin:0 0 20px;text-wrap:pretty;line-height:1.75}
+.reportLead strong{white-space:nowrap}
+.tm .reportStats{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.tm .reportStats .card{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:6px;padding:16px 18px;font-variant-numeric:tabular-nums}
+.tm .reportStats .big{font-size:clamp(25px,3vw,34px);font-weight:600!important;line-height:1.15;margin:0;white-space:nowrap}
+.tm .reportStats .muted{font-size:14px;line-height:1.5}
+.tm .reportStats .muted:last-child{font-size:13px}
+.reportStats .card>:first-child{font-weight:600}
+.tm .chartHead h2{margin:0}
+.tm .chartHead{margin-bottom:6px}
+.tm .chartSwitch{display:flex;border:1px solid var(--md-outline);border-radius:24px;overflow:hidden}
+.chartSwitch button{padding:6px 15px;font:500 14px/1.4 var(--sans);min-height:42px;cursor:pointer;border:none;color:var(--ink);background:transparent}
+.chartSwitch button+button{border-left:1px solid var(--md-outline)}
+.chartSwitch button[aria-pressed=true]{background:var(--md-secondary-container);color:var(--md-on-secondary-container);font-weight:650}
+.chartSwitch button:focus-visible{outline-offset:-4px!important}
+.tm .reportPanel{font-variant-numeric:tabular-nums;margin-bottom:14px}
+.tm .reportPanel .muted{margin:4px 0 10px}
+.tm .reportPanel table,#h-c-compare table,#h-c-sub90 table{width:100%;min-width:0;table-layout:fixed}
+.tm .reportPanel th,.tm .reportPanel td,#h-c-compare th,#h-c-compare td,#h-c-sub90 td,#h-c-sub90 th{white-space:normal;line-height:1.52;padding:10px 8px;position:static;vertical-align:middle;font-size:15px;text-align:right}
+.tm .reportPanel tr>:first-child,#h-c-compare tr>:first-child,#h-c-sub90 tr>:first-child{text-align:left;padding-left:1px}
+.tm .reportPanel tr>:last-child,#h-c-compare tr>:last-child,#h-c-sub90 tr>:last-child{padding-right:1px}
+.tm .reportPanel tbody th,#h-c-sub90 tbody th{color:var(--ink);font-weight:500}
+#halfSnapshot th:first-child,#h-c-compare th:first-child{width:33%}
+#halfSnapshot tbody td:nth-child(3),#h-c-compare td:nth-child(3),#fullCounts td:last-child{font-weight:650;color:var(--md-primary)}
+#halfSnapshot tr:nth-child(2) td,#halfSnapshot tr:nth-child(2) th{border-bottom:2px solid var(--line)}
+#halfSnapshot .note,#t-sub4 .note{max-width:unset;margin:10px 0 0}
+.tm .reportAside{background:var(--md-high);border-radius:12px;margin-top:14px;padding:12px 16px;font-size:15px;line-height:1.65}
+.reportAside .reportLink{font-size:inherit}
+#fullCounts tr[aria-current=true]>*{color:var(--md-on-primary-container);background:var(--md-primary-container);font-weight:600}
+#fullCounts tbody tr>*:first-child{padding-left:6px}
+#fullCounts tbody tr>*:last-child{padding-right:6px}
+#fullLine{min-height:210px;position:relative;touch-action:pan-y}
+#fullLine svg{display:block;width:100%;overflow:visible}
+#fullLine text{font:500 12px var(--sans);fill:var(--dim)}
+#fullLine .yrLabel{fill:var(--ink);font-weight:650}
+#fullLine .yrFocus{fill:var(--md-primary);font-size:13px;font-weight:700}
+#fullLine .yrCursor{cursor:pointer;fill:transparent}
+#fullLine:focus-visible{outline:2px solid var(--md-primary);outline-offset:3px}
+#yearFocus{display:flex;align-items:center;gap:8px;font-size:15px;line-height:1.5;flex-wrap:wrap}
+#yearFocus strong{color:var(--md-primary);min-width:3em;font-weight:650}
+#yearFocus span:last-child{margin-left:auto;color:var(--dim);font-size:14px}
+.tm .jumpNote{font-size:14px;color:var(--dim);margin:0 0 8px}
+.tm .guideBreak{margin:26px 0 0;padding:18px 0 0;border-top:1px solid var(--line)}
+.tm .guideBreak .cap{margin:0 0 12px}
+.tm .guideBreak h2,#halfPlan #hpTitle{font-size:clamp(22px,3vw,30px);line-height:1.4;margin-bottom:6px;text-wrap:pretty}
+.tm .guideBreak .lede,#halfPlan .lede{max-width:54em;font-size:16px;line-height:1.65;margin:0 0 12px}
+.tm details.dataRows{border-top:1px solid var(--line);margin:16px 0 10px}
+.tm details.dataRows summary{font-weight:550;color:var(--md-primary);padding-block:9px;line-height:1.55}
+#h-c-sub90 th:first-child{width:62%}
+#h-c-sub90 tbody tr:nth-child(5)>*,#h-c-sub90 tbody tr:nth-child(7)>*{border-bottom:2px solid var(--line)}
+#h-c-sub90 td{font-variant-numeric:tabular-nums}
+.tm #h-c-delay .legend{margin:12px 0}
+@media(max-width:740px){
+ .tm .reportStats{grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
+ .tm .reportStats .card{padding:13px 15px;gap:4px}
+ .tm .reportStats .big{font-size:27px}
+ .tm .reportLead{font-size:16px;line-height:1.7;margin-bottom:15px}
+ .tm .reportTitle{font-size:26px}
+ .tm .reportTop .cap{padding:4px 9px;font-size:12px}
+ .tm .reportPanel th,.tm .reportPanel td,#h-c-compare th,#h-c-compare td,#h-c-sub90 td,#h-c-sub90 th{font-size:14px;padding:10px 4px}
+ .tm .reportPanel th,.tm #halfSnapshot tr>:first-child{font-size:13px}
+ .tm #t-sub4 h2{font-size:18px}
+ .chartSwitch button{padding-inline:12px;font-size:13px}
+ #halfSnapshot th:first-child,#h-c-compare th:first-child{width:31%}
+ #yearFocus,#yearFocus span:last-child{font-size:14px}
+ #yearFocus{gap:6px}
+ .tm .reportAside{font-size:14px;padding:10px 12px}
+ .tm .rgLinks{margin-bottom:20px}
+ #h-c-sub90 th:first-child{width:69%}
+}
+@media(max-width:370px){
+ .tm .reportTitle{font-size:23px}
+ .tm .reportStats .card{padding:12px 10px}
+ .tm .reportStats .big{font-size:24px}
+ .tm .reportStats .muted{font-size:13px}
+ .tm .reportStats .muted:last-child{font-size:12px}
+ .tm .reportPanel th,.tm .reportPanel td,#h-c-compare th,#h-c-compare td{font-size:12px;padding:9px 2px}
+ .tm #t-sub4 h2{font-size:16px}
+ .chartSwitch button{padding-inline:9px}
+ .tm .reportTop{gap:3px}
+ .reportTop a{font-size:13px;padding-inline:2px}
+ #yearFocus,#yearFocus span:last-child{font-size:13px}
+ #fullLine text{font-size:11px}
+ #fullLine .yrFocus{font-size:12px}
+}
+.tm .reportTitle span{display:inline-block}
+.tm #t-delay .big,.tm #h-t-delay .big{font-size:clamp(23px,2.6vw,30px)}
+.tm .reportLead{max-width:100%}
+@media(max-width:740px){
+ .tm #t-delay .big,.tm #h-t-delay .big{font-size:24px}
+ .tm .reportTitle{font-size:clamp(22px,6.4vw,27px)}
+}
+@media(max-width:370px){
+ .tm #t-delay .big,.tm #h-t-delay .big{font-size:21px}
+}
 </style></head><body>
 <div class="wrap brand">臺北馬拉松分析報告 <small style="float:right;color:var(--dim)">2026.12.31</small></div>
 <nav aria-label="報告分頁"><div class="wrap">
@@ -522,10 +626,43 @@ background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gr
 </div></nav>
 <main class="wrap">
 <section data-page="full" id="p-full"><div class="tm">
-<div class="cap">01　/　全馬　2017 – 2026</div>
-<h1>過了半程，還能慢多少？</h1>
-<p class="lede rgLead">選擇你的時間目標，先算後半程能用多久，再到 30 公里看看還有多少餘裕。</p>
-<div class="rgLinks" role="group" aria-label="快速瀏覽"><a href="#progressRun">後段試算</a><a href="#first90">掉速路段</a><a href="#bdMore">配速分布</a><a href="#discovery">探索結果</a><a href="#fullStart">首次參賽</a><a href="#fullHistory">歷年趨勢</a></div><section class="card" id="budget" aria-labelledby="bdTitle">
+<div class="reportTop"><div class="cap">01　/　全馬　2017 – 2026</div>
+<a href="#budget">目標試算<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M4 11l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+<h1 class="reportTitle"><span>全馬破四率，</span><span>連續五屆超過一半</span></h1>
+<p class="lede reportLead">2026 年全馬有 <strong>4,305 人</strong>以晶片時間跑進四小時，占完賽者的 <strong><span data-draw="t-sub4" data-source="yearly" data-field="sub4" data-where="year=2026">—</span></strong>，比上屆少 2.2 個百分點。未完賽率則降至 2018 年以來最低。</p>
+<div class="tiles reportStats" aria-label="2026 年賽況">
+<div class="card" id="t-fin" data-embeddable><div class="muted">完賽人數</div><div class="big"><span data-draw="t-fin" data-source="yearly" data-field="finishers" data-where="year=2026">—</span></div><div class="muted">另有 102 筆待確認</div></div>
+<div class="card" id="t-mid" data-embeddable><div class="muted">完賽中位數</div><div class="big"><span data-draw="k-med26" data-source="yearly" data-field="med_min" data-where="year=2026">—</span></div><div class="muted">較上屆慢約 2 分鐘</div></div>
+<div class="card" id="t-dnf" data-embeddable><div class="muted">未完賽率</div><div class="big"><span data-draw="t-dnf" data-source="yearly" data-field="dnf_rate" data-where="year=2026">—</span></div><div class="muted">上屆為 <span data-draw="t-dnf25" data-source="yearly" data-field="dnf_rate" data-where="year=2025">—</span></div></div>
+<div class="card" id="t-delay" data-embeddable><div class="muted">起跑等待中位數</div><div class="big"><span data-draw="t-delay" data-source="yearly" data-field="delay_med_s" data-where="year=2026">—</span></div><div class="muted">九成在 <span data-draw="t-delay90" data-source="yearly" data-field="delay_p90_s" data-where="year=2026">—</span> 內</div></div>
+</div>
+<section class="card reportPanel" id="t-sub4" data-embeddable aria-labelledby="fullRateTitle">
+<div class="chartHead"><h2 id="fullRateTitle">十屆全馬破四率</h2>
+<div class="chartSwitch" role="group" aria-label="破四率呈現方式">
+<button type="button" data-overview="fullTrend" aria-controls="fullTrend" aria-pressed="true">趨勢圖</button>
+<button type="button" data-overview="fullCounts" aria-controls="fullCounts" aria-pressed="false">數字表</button>
+</div></div>
+<p class="muted">2018 年有 <span data-draw="t-sub4-18" data-source="yearly" data-field="sub4" data-where="year=2018">—</span> 的完賽者破四。2022 年首次過半，2024 年達到這十屆最高的 54.9%。</p>
+<div id="fullTrend">
+<div id="fullLine" role="slider" tabindex="0" aria-label="選擇年份查看晶片破四率" aria-valuemin="2017" aria-valuemax="2026" aria-valuenow="2026" aria-describedby="lineHelp"></div>
+<div class="reportAside" id="yearFocus"></div>
+<p id="lineHelp" class="note">虛線是 50%。點選年份或用方向鍵查看破四人數與當屆完賽人數。</p>
+</div>
+<table id="fullCounts" hidden aria-label="全馬各年晶片成績低於四小時的完賽人數與比例">
+<thead><tr><th scope="col">年份</th><th scope="col">完賽人數</th><th scope="col">破四人數</th><th scope="col">破四率</th></tr></thead><tbody></tbody>
+</table>
+<p class="note">2017 年只有完賽名單。各屆跑者、天氣與路線可能不同。</p>
+</section>
+<details class="audit"><summary>8,227 人怎麼算？查看 195 筆補回紀錄與 102 筆待確認紀錄</summary>
+<p>12 月 30 日的全馬榜單列出 9,523 筆。其中 1 筆缺少個人頁，以下分析涵蓋 9,522 筆。完賽人數是本報告的研究分類，正式資格仍以大會認定為準。</p>
+<p><b>8,032 ＋ 195 ＝ 8,227 人。</b>原先有 8,032 筆時間與中途紀錄齊全。另 195 筆在 12 月 21 日個人頁的槍聲與晶片時間均為零，但有名次。更新後的榜單有槍聲時間，排序與原名次逐筆相符。十個中途點齊全，終點累計時間也與起終點時刻差一致，因此採榜單槍聲時間及終點累計晶片時間。來源未說明早期顯示零值的原因。</p>
+<p><b>102 筆另列。</b>有起終點時間，缺至少一個中途點，且無總名次。其中 20 筆沒有任何中途紀錄，3 筆晶片時間短於兩小時。另查四屆（2021、2023–2025）有 475 筆有終點、缺中途點且狀態未明的紀錄，其中 144 筆在另一份完賽名單有相同屆別、號碼與晶片時間。2026 年缺少這份對照，無法區分漏感應、未完成路線或其他情形，暫不納入完賽或未完賽。</p>
+<p>若將這 102 筆全數納入，完賽數會變成 8,329，晶片破三人數由 576 變成 611。此情境只用來檢查分類的影響。另有 138 筆分段完整、在榜單後段且槍聲超過 5 小時 30 分的紀錄，本報告仍按完整紀錄納入。</p></details>
+<div class="rgLinks" role="group" aria-label="快速瀏覽"><a href="#progressRun">後段進度</a><a href="#first90">掉速路段</a><a href="#bdMore">配速分布</a><a href="#discovery">探索結果</a><a href="#fullStart">首次參賽</a><a href="#fullHistory">歷年趨勢</a></div>
+<div class="guideBreak"><div class="cap">02　/　用九屆分段成績試算</div>
+<h2>換成你的目標，過了半程還能慢多少？</h2>
+<p class="lede">輸入半程晶片時間，先算後半程能用多久，再看 2018–2026 年同一分鐘過半程的跑者，最後有多少人達標。</p></div>
+<section class="card" id="budget" aria-labelledby="bdTitle">
 <h2 id="bdTitle">我的全馬目標</h2>
 
 <div id="bdGoals" role="group" aria-label="全馬目標"></div>
@@ -537,7 +674,7 @@ background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gr
 <p class="muted">可輸入 1:55:00 或 15500。2018–2026 年歷史達標率按同一分鐘計，含明列未完賽者。這是過去的群體紀錄，無法預測個人結果。</p><details class="rgTools" id="fmTable"><summary>我的分段配速表 · 可儲存圖片</summary><div class="rgCols"><label>配速表的目標<select id="rgMode"><option value="chip">晶片時間</option><option value="gun">槍聲時間</option></select></label><label>鳴槍後多久跨線<select id="rgWait"><option value="0">0 分鐘</option><option value="1">1 分鐘</option><option value="2">2 分鐘</option><option value="3" selected>3 分鐘</option><option value="4">4 分鐘</option><option value="5">5 分鐘</option><option value="6">6 分鐘</option><option value="7">7 分鐘</option><option value="8">8 分鐘</option><option value="9">9 分鐘</option><option value="10">10 分鐘</option><option value="11">11 分鐘</option><option value="12">12 分鐘</option><option value="13">13 分鐘</option><option value="14">14 分鐘</option><option value="15">15 分鐘</option><option value="16">16 分鐘</option><option value="17">17 分鐘</option><option value="18">18 分鐘</option><option value="19">19 分鐘</option><option value="20">20 分鐘</option></select></label></div><p class="rgFine">選槍聲時會扣掉等待時間。切換只影響這張表，其他全馬分析仍以晶片計時。</p><div id="fmSheet"></div><div class="rgActions"><button type="button" class="rgPrimary" data-sheet="fm">下載配速表 PNG</button></div></details><details><summary>已知自己通常掉速多少？反推半程時間</summary>
 <label>預估後半程每公里多花的時間（%）<input type="number" min="-20" max="60" step="0.1" id="bdReverse" value="5"></label>
 <p id="bdAnswer"></p></details>
-</div></section><div class="cap" id="fullProgress">02　/　後段進度與掉速</div><section class="card rgTools" id="progressRun" aria-labelledby="rgHeading">
+</div></section><div class="cap" id="fullProgress">03　/　後段進度與掉速</div><section class="card rgTools" id="progressRun" aria-labelledby="rgHeading">
 <h2 id="rgHeading">同一分鐘過半程，到了 30 公里差多少？</h2>
 <p id="rgCohort"></p>
 <div class="rgCols">
@@ -592,7 +729,7 @@ background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gr
 <p>採用 2018–2026 年臺北馬全馬晶片時間。2018 僅用可按時間重建的完整分段，可能低估未完賽比例。2018–2020 扣除起跑等待。2019 年有 6 筆半程紀錄缺少可校正的起跑時間，相關互動卡均已排除。沿用本頁 2026 年完賽判讀。</p>
 <p>後半程掉速＝（後半程時間 ÷ 前半程時間 − 1）× 100%。負值是負分割。理論界線以輸入的秒數計算，百分比四捨五入，整秒配速則用剩餘時間減一秒再除以里程，捨去不足一秒的部分。破目標必須嚴格快於目標，請以秒數為準。</p>
 <p>歷史達標率＝晶片完賽快於目標的人次 ÷ 有該站時間且結果為完賽或明列未完賽的人次。排除狀態待確認者。分組從整分鐘起至下一分鐘前。掉速與負分割僅計完賽者。少於 20 人次不顯示，單年與小樣本可能波動。「—」代表資料不足。這是歷史觀察，無法預測個人成功率。</p></details>
-</section><div class="cap" id="fullSplits">03　/　歷屆跑者的配速</div><div class="card" id="c-split" data-embeddable>
+</section><div class="cap" id="fullSplits">04　/　歷屆跑者的配速</div><div class="card" id="c-split" data-embeddable>
 <h2>後半程跑得更快的比例，從 2019 年的 4.3% 到 2026 年的 17.9%</h2>
  <p class="muted">完賽者中，後半掉速超過兩成的人與後半比前半快（負分段）的人各占多少。當天氣溫：2019 約 23°C、2025 約 21°C、2022 約 10°C，2026 約 15°C 且下大雨（見下方天氣表）。</p>
  <div class="legend"><span><i style="background:var(--dash-c0)"></i>後半掉速超過 20% 的人</span><span><i style="background:var(--dash-c1)"></i>後半比前半快的人（負分段）</span></div>
@@ -647,7 +784,7 @@ background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gr
  </div>
 </div>
 
-<div class="cap">04　/　探索性分析</div> <section id="discovery" class="card">
+<div class="cap">05　/　探索性分析</div> <section id="discovery" class="card">
 <h2>12 月 31 日 Auto Discovery｜前面跑快，後面會更穩嗎？</h2><div class="rgActions"><button type="button" data-share="discovery">分享配速探索</button></div><div class="rgMsg" role="status"></div>
 <p>半程領先較多的人，最後是否較少掉速？我們用九屆成績比較不同跑法，再逐年檢查結果是否一致。文中的全馬目標是分析用的時間界線，資料沒有記錄跑者賽前的目標。</p>
 <details open><summary>領先較多，達標率與掉速風險能同時升高嗎？</summary>
@@ -674,7 +811,7 @@ background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gr
 <p class="muted">以下保留 12 月 25 日的探索結果，使用 12 月 24 日快照，未隨本次全馬統計重算。跨年與跨賽事的配對可能混入同名或遮罩姓名相同的紀錄，只能當作探索線索。</p>
   <div data-draw="findings" data-source="findings"></div>
  </div>
-<div class="cap" id="fullStart">05　/　第一次跑臺北馬</div><article class="card rgBasics"><h2>第一次參賽，先看三個時間</h2>
+<div class="cap" id="fullStart">06　/　第一次跑臺北馬</div><article class="card rgBasics"><h2>第一次參賽，先看三個時間</h2>
 <p><b>槍聲時間</b>　從鳴槍算到終點，包含通過起點前的等待。2026 年全馬完賽者的等待中位數為 2 分 55 秒。</p>
 <p><b>晶片時間</b>　從自己跨過起點算起。<a href="#budget">全馬試算器</a>用晶片成績比較，配速表也能切換槍聲目標。</p>
 <p><b>各站關門時間</b>　對照大會公布的實際時刻，逐站確認。2026 年規程列限時 5 小時 30 分，終點關門 12:15。下一屆請重新確認當屆規程、起跑分區與路線。</p></article><div class="cap">起跑等待與配速</div><div class="grid2">
@@ -706,21 +843,8 @@ background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gr
  <p class="note">全馬起跑延遲的中位數在 2020 年從約 1 分 20 秒跳到約 2 分 40 秒，之後沒有回到 2019 年以前的水準。完賽人數只比 2019 年多約 4%，人變多解釋不了這次跳升。「拱門由 16 公尺改為 10 公尺」出自欣單車的報導，我另外搜尋沒找到第二個來源；資料只能證明「2020 年起跑變慢」，不能單獨證明原因是拱門。</p>
 </div>
 
-<div class="cap" id="fullHistory">06　/　歷年趨勢</div><h2>連續五年，超過一半的全馬完賽者跑進四小時</h2>
-<p class="lede">2026 年有 <b>4,305 人</b>跑進四小時，占完賽者 52.3%。今年晶片時間中位數為 3 小時 57 分 46 秒，比去年慢約 2 分鐘，未完賽率卻降至 2018 年以來最低。</p>
-
-<div class="tiles">
- <div class="card" id="t-fin" data-embeddable><div class="muted">納入分析的完賽者</div><div class="big" data-draw="t-fin" data-source="yearly" data-field="finishers" data-where="year=2026">—</div><div class="muted">另有 102 筆待確認</div></div>
- <div class="card" id="t-sub4" data-embeddable><div class="muted">2026 跑進 4 小時（晶片）</div><div class="big" data-draw="t-sub4" data-source="yearly" data-field="sub4" data-where="year=2026">—</div><div class="muted">2018 年是 <span data-draw="t-sub4-18" data-source="yearly" data-field="sub4" data-where="year=2018">—</span></div></div>
- <div class="card" id="t-dnf" data-embeddable><div class="muted">2026 未完賽率</div><div class="big" data-draw="t-dnf" data-source="yearly" data-field="dnf_rate" data-where="year=2026">—</div><div class="muted">2025 年是 <span data-draw="t-dnf25" data-source="yearly" data-field="dnf_rate" data-where="year=2025">—</span></div></div>
- <div class="card" id="t-delay" data-embeddable><div class="muted">2026 槍聲到踩過起點（中位數）</div><div class="big" data-draw="t-delay" data-source="yearly" data-field="delay_med_s" data-where="year=2026">—</div><div class="muted">最後 10% 的人超過 <span data-draw="t-delay90" data-source="yearly" data-field="delay_p90_s" data-where="year=2026">—</span></div></div>
-</div>
-
-<div class="card"><h2>每年有多少完賽者跑進四小時？</h2><p class="muted">晶片時間低於四小時的比例。虛線標出 50%，每年都以當屆完賽者為分母。</p><div class="bars"><div><span>2017</span><div><i style="width:51.77210259834195%;background:var(--cds-chart-muted)"></i><em style="left:83.33333333333333%"></em></div><strong>31.1%</strong></div><div><span>2018</span><div><i style="width:56.64764320439654%;background:var(--cds-chart-muted)"></i><em style="left:83.33333333333333%"></em></div><strong>34.0%</strong></div><div><span>2019</span><div><i style="width:54.10920349000845%;background:var(--cds-chart-muted)"></i><em style="left:83.33333333333333%"></em></div><strong>32.5%</strong></div><div><span>2020</span><div><i style="width:70.14932106284117%;background:var(--cds-chart-muted)"></i><em style="left:83.33333333333333%"></em></div><strong>42.1%</strong></div><div><span>2021</span><div><i style="width:69.28532460447354%;background:var(--cds-chart-muted)"></i><em style="left:83.33333333333333%"></em></div><strong>41.6%</strong></div><div><span>2022</span><div><i style="width:83.4400068271036%;background:var(--p0)"></i><em style="left:83.33333333333333%"></em></div><strong>50.1%</strong></div><div><span>2023</span><div><i style="width:89.30117501546074%;background:var(--p0)"></i><em style="left:83.33333333333333%"></em></div><strong>53.6%</strong></div><div><span>2024</span><div><i style="width:91.51182607972733%;background:var(--p0)"></i><em style="left:83.33333333333333%"></em></div><strong>54.9%</strong></div><div><span>2025</span><div><i style="width:90.8632716422725%;background:var(--p0)"></i><em style="left:83.33333333333333%"></em></div><strong>54.5%</strong></div><div><span>2026</span><div><i style="width:87.21283578461163%;background:var(--p0)"></i><em style="left:83.33333333333333%"></em></div><strong>52.3%</strong></div></div></div><details class="audit"><summary>8,227 人怎麼算？查看 195 筆補回紀錄與 102 筆待確認紀錄</summary>
-<p>12 月 30 日的全馬榜單列出 9,523 筆。其中 1 筆缺少個人頁，以下分析涵蓋 9,522 筆。完賽人數是本報告的研究分類，正式資格仍以大會認定為準。</p>
-<p><b>8,032 ＋ 195 ＝ 8,227 人。</b>原先有 8,032 筆時間與中途紀錄齊全。另 195 筆在 12 月 21 日個人頁的槍聲與晶片時間均為零，但有名次。更新後的榜單有槍聲時間，排序與原名次逐筆相符。十個中途點齊全，終點累計時間也與起終點時刻差一致，因此採榜單槍聲時間及終點累計晶片時間。來源未說明早期顯示零值的原因。</p>
-<p><b>102 筆另列。</b>有起終點時間，缺至少一個中途點，且無總名次。其中 20 筆沒有任何中途紀錄，3 筆晶片時間短於兩小時。另查四屆（2021、2023–2025）有 475 筆有終點、缺中途點且狀態未明的紀錄，其中 144 筆在另一份完賽名單有相同屆別、號碼與晶片時間。2026 年缺少這份對照，無法區分漏感應、未完成路線或其他情形，暫不納入完賽或未完賽。</p>
-<p>若將這 102 筆全數納入，完賽數會變成 8,329，晶片破三人數由 576 變成 611。此情境只用來檢查分類的影響。另有 138 筆分段完整、在榜單後段且槍聲超過 5 小時 30 分的紀錄，本報告仍按完整紀錄納入。</p></details><div class="card" id="c-median" data-embeddable>
+<div class="cap" id="fullHistory">07　/　歷年完賽分布與比賽條件</div>
+<div class="card" id="c-median" data-embeddable>
 <h2>完賽時間中位數在 2022 年降到四小時以內</h2>
  <p class="muted">每年完賽者晶片時間。線是中位數，深色帶是中間一半的人（25–75%），淺色帶是 10–90%。2017 只有完賽名單。</p>
  <div class="chart" data-draw="median" data-source="yearly" role="img" aria-label="2017 到 2026 年完賽時間中位數與分布帶"></div>
@@ -737,11 +861,11 @@ background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gr
  <p class="muted">跑進 3 小時的完賽者。深色是晶片時間，淺色是槍聲（大會成績）時間；右邊是晶片時間占完賽者比例。</p>
  <div class="legend"><span><i style="background:var(--dash-c0)"></i>晶片時間 &lt; 3:00</span><span><i style="background:var(--dash-c0);opacity:.4"></i>槍聲時間 &lt; 3:00</span></div>
  <div class="rows" data-draw="sub3" data-source="sub3"></div>
- <p class="swipe">表格可左右滑動 ↔</p>
+ <details class="dataRows"><summary>查看各屆破三人數、性別與計時方式</summary><p class="swipe">表格可左右滑動 ↔</p>
  <div class="scroll"><table data-source="sub3" data-row-key="year">
   <thead><tr><th data-field="year">年</th><th data-field="finishers">完賽</th><th data-field="sub3_chip">Sub 3（晶片）</th><th data-field="sub3_chip_share">占比</th><th data-field="sub3_gun">Sub 3（槍聲）</th><th data-field="sub3_chip_not_gun">只有晶片進 3</th><th data-field="sub3_chip_m">男</th><th data-field="sub3_chip_f">女</th></tr></thead>
   <tbody data-draw="sub3table"></tbody>
- </table></div>
+ </table></div></details>
  <p class="note">「只有晶片進 3」是晶片時間在 3 小時內、但槍聲時間達到或超過 3 小時的人，多半是起跑延遲吃掉了那幾十秒。男女人數以晶片時間計。2017 年只有完賽名單，2018 年起採用分段計時資料。</p>
 </div>
 
@@ -785,11 +909,34 @@ background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gr
 </div>
 <div class="end"><a class="next" href="#half">下一頁：半馬</a></div></section>
 <section data-page="half" id="p-half" hidden><div class="tm">
-<div class="cap">01　/　半馬　2025 – 2026</div>
+<div class="reportTop"><div class="cap">01　/　半馬　2025 – 2026</div>
+<a href="#halfPlan">目標試算<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v14M4 11l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+<h1 class="reportTitle"><span>每十位半馬跑者，</span><span>約三位等了至少十分鐘才出發</span></h1>
+<p class="lede reportLead">和 2025 年相比，2026 年的起跑等待中位數多了 30 秒，完賽中位數卻快了 2 分 44 秒。晶片跑進兩小時的完賽者也從 5,772 人增至 <strong>6,333 人</strong>。</p>
+<div class="tiles reportStats" aria-label="2026 年賽況">
+<div class="card" id="h-t-fin" data-embeddable><div class="muted">完賽人數</div><div class="big"><span data-draw="t-fin" data-source="hm_summary" data-field="finishers" data-row="0">—</span></div><div class="muted">起跑 16,736 人</div></div>
+<div class="card" id="h-t-mid" data-embeddable><div class="muted">完賽中位數</div><div class="big"><span data-draw="k-med" data-source="hm_summary" data-field="med_min" data-row="0">—</span></div><div class="muted">較上屆快 2 分 44 秒</div></div>
+<div class="card" id="h-t-dnf" data-embeddable><div class="muted">未完賽率</div><div class="big"><span data-draw="t-dnf" data-source="hm_summary" data-field="dnf_rate" data-row="0">—</span></div><div class="muted">未完賽 <span data-draw="t-dnfn" data-source="hm_summary" data-field="dnf" data-row="0">—</span> 人</div></div>
+<div class="card" id="h-t-delay" data-embeddable><div class="muted">起跑等待中位數</div><div class="big"><span data-draw="t-delay" data-source="hm_summary" data-field="delay_p50_s" data-row="0">—</span></div><div class="muted">最久 <span data-draw="t-delaymax" data-source="hm_summary" data-field="delay_max_s" data-row="0">—</span></div></div>
+</div>
+<section class="card reportPanel" id="halfSnapshot" aria-labelledby="halfCompareTitle">
+<h2 id="halfCompareTitle">兩屆半馬，從起點看到終點</h2>
+<table aria-label="兩屆半馬起跑等待與晶片完賽表現"><thead><tr><th scope="col">項目</th><th scope="col">2025</th><th scope="col">2026</th><th scope="col">差距</th></tr></thead>
+<tbody>
+<tr><th scope="row">等待中位數</th><td>6:08</td><td>6:38</td><td>+0:30</td></tr>
+<tr><th scope="row">等候 ≥ 10 分</th><td>25.3%</td><td>30.5%</td><td>+5.2</td></tr>
+<tr><th scope="row">完賽中位數</th><td>2:11:06</td><td>2:08:22</td><td>−2:44</td></tr>
+<tr><th scope="row">晶片破二率</th><td>34.0%</td><td>38.5%</td><td>+4.5</td></tr>
+</tbody></table>
+<p class="note">2026 年有 5,106 位起跑者等了至少 10 分鐘。前兩列看起跑者，後兩列看完賽者。差距以分秒或百分點表示。</p>
+<div class="reportAside">全體完賽者的破二率相差 <b>4.5 個百分點</b>。只看 10 公里用時 56:00～56:59 的跑者，<a class="reportLink" href="#halfDiscovery">為什麼會差到 14.5 個百分點？</a>這一組計入明列未完賽者，排除結果未明者。</div>
+</section>
+<div class="rgLinks" role="group" aria-label="快速瀏覽"><a href="#hpRunCard">分段試算</a><a href="#halfDiscovery">破二探索</a><a href="#halfStart">首次參賽</a><a href="#h-c-congest">前五公里</a><a href="#halfPacing">掉速路段</a><a href="#halfHistory">兩屆比較</a></div>
+<div class="guideBreak"><div class="cap">02　/　用兩屆分段成績試算</div></div>
 <section id="halfPlan" aria-labelledby="hpTitle">
-<h1 id="hpTitle">晚十分鐘過起點，破二還來得及嗎？</h1>
+<h2 id="hpTitle">晚十分鐘過起點，破二還來得及嗎？</h2>
 <p class="lede">晶片從你跨過起點才開始計時。槍聲成績還會算進鳴槍到跨線的等待時間。</p>
-<div class="rgLinks" role="group" aria-label="快速瀏覽"><a href="#hpRunCard">分段試算</a><a href="#halfDiscovery">破二探索</a><a href="#halfStart">首次參賽</a><a href="#h-c-congest">前五公里</a><a href="#halfPacing">掉速路段</a><a href="#halfHistory">兩屆比較</a></div><div class="card">
+<div class="card">
 <div class="hpFields">
 <label>半馬目標（時：分）<select id="hpGoal"></select></label>
 <label>鳴槍後多久跨線<select id="hpWait"></select></label>
@@ -820,7 +967,7 @@ background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gr
 <p class="note">每組從整分鐘算到下一分鐘前。分母包含有該站時間且紀錄為完賽或明列未完賽的人次，排除結果未明者。少於 20 人次不列。不同跑者的歷史比率無法預測個人成績。</p>
 </div>
 </div>
-</section><!-- /halfPlan --><div class="cap" id="halfInsight">02　/　同一進度的兩屆跑者</div><section id="halfDiscovery" class="card rgStory" aria-labelledby="rgWhy">
+</section><!-- /halfPlan --><div class="cap" id="halfInsight">03　/　同一進度的兩屆跑者</div><section id="halfDiscovery" class="card rgStory" aria-labelledby="rgWhy">
 <div class="rgLabel">Auto Discovery　／　半馬破二</div>
 <h2 id="rgWhy">同樣 56 分鐘過 10 公里，兩屆破二率為何差了 14.5 個百分點？</h2>
 <p>看 10 公里總時間，也要看剛跑完的 5 公里。兩屆跑者到 10 公里時看似並肩，前兩段的跑法卻不一樣。</p>
@@ -836,7 +983,7 @@ background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gr
 <tr><td>終點</td><td>1:59:39</td><td>1:58:47</td><td>快 52 秒</td></tr></tbody></table>
 <p class="rgFine">各站累計時間中位數，限分段完整、時間遞增的完賽者（2025 年 655 人，2026 年 669 人）。每一列的中位數可能來自不同人。</p>
 <h3>換一種比較方式，差距還在嗎？</h3>
-<p>兩屆破二率相差的百分點。每列單獨比較，涵蓋的跑者會變動。</p>
+<p>兩屆破二率相差的百分點。每列單獨比較，涵蓋的跑者會變動。這裡保留兩位小數，原始差距約 14.549 個百分點，取一位小數為 14.5。</p>
 <div>
 <div class="rgTrack"><span>原始差距</span><i><b style="width:90.94%"></b></i><strong>14.55</strong></div>
 <div class="rgTrack"><span>起跑等待相近</span><i><b style="width:89.94%"></b></i><strong>14.39</strong></div>
@@ -861,26 +1008,24 @@ background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gr
 <li>10 公里在 54、55、57、58 分鐘的組別，破二率分別增加 4.42、13.60、14.42、11.13 個百分點。並非每組都增加至少 10 點。</li>
 </ol><p class="rgFine">第 4、5 項限分段完整的完賽者。百分點由未取整的比率計算，六個門檻用來檢查猜想，不代表顯著性。</p></details><div class="rgActions"><button type="button" data-share="halfDiscovery">分享這個發現</button></div><div class="rgMsg" role="status"></div>
 </section>
-<div class="cap" id="halfStart">03　/　第一次跑臺北半馬</div><article class="card rgBasics"><h2>先分清起點等待和前五公里用時</h2>
+<div class="cap" id="halfStart">04　/　第一次跑臺北半馬</div><article class="card rgBasics"><h2>先分清起點等待和前五公里用時</h2>
 <p>鳴槍後等了 10 分鐘才跨線，晶片時間從跨線才起算。若過起點後前五公里跑了 30 分鐘，手錶上是 30 分鐘，槍聲時間已經過了 40 分鐘。</p>
 <p>2026 年，在 5–10 公里配速相近的完賽者中，鳴槍後 10 至未滿 12 分鐘才出發的人，前五公里比前兩分鐘出發者多花的時間中位數為 <b>1 分 36 秒</b>。有些人可能刻意慢跑，不能把這段差距當成必須追回的時間。</p>
 <p>沿途關門另看大會的時鐘。以下是 2026 年賽況，下一屆請先查當屆規程。</p></article>
-<h2>2026 年每十位半馬跑者，約有三位等了至少十分鐘才出發</h2>
-<p class="lede">2026 年鳴槍後 <b>6 分 38 秒</b>，才有一半的跑者通過起點。約一成等了至少 13 分 36 秒。相較去年，起跑等待中位數多了 30 秒，完賽晶片時間中位數卻快了 2 分 44 秒。</p>
-
-<div class="card"><h2>等了至少十分鐘才出發的比例</h2><p class="muted">兩年相差 5.2 個百分點。虛線標出 30%。</p><div class="bars"><div><span>2025</span><div><i style="width:63.20120735805%;background:var(--p0)"></i><em style="left:75.0%"></em></div><strong>25.3%</strong></div><div><span>2026</span><div><i style="width:76.27270554493307%;background:var(--p1)"></i><em style="left:75.0%"></em></div><strong>30.5%</strong></div></div></div><div class="grid2">
+<div class="card"><h2>2026 年有三成半馬跑者等了至少十分鐘</h2><p class="muted">2025 年有 4,439 人，2026 年有 5,106 人。占當屆起跑者的比例相差 5.2 個百分點，虛線標出 30%。</p><div class="bars"><div><span>2025</span><div><i style="width:63.20120735805%;background:var(--p0)"></i><em style="left:75.0%"></em></div><strong>25.3%</strong></div><div><span>2026</span><div><i style="width:76.27270554493307%;background:var(--p1)"></i><em style="left:75.0%"></em></div><strong>30.5%</strong></div></div></div><div class="grid2">
  <div class="card" id="h-c-delay" data-embeddable>
 <h2>鳴槍後多久通過起點？</h2>
-<p class="muted">每 30 秒一組。完賽者用槍聲成績減晶片時間，未完賽者用起點感應時刻減鳴槍時刻。</p>
+<p class="muted">每 30 秒一組。橘色是等待至少 10 分鐘的 5,106 人。完賽者用槍聲成績減晶片時間，未完賽者用起點感應時刻減鳴槍時刻。</p>
   <div class="chart" data-draw="delay" data-source="hm_delay_hist hm_summary" role="img" aria-label="起跑延遲每三十秒人數"></div>
-  <p class="note">P50 <span data-draw="d50" data-source="hm_summary" data-field="delay_p50_s" data-row="0">—</span>・P75 <span data-draw="d75" data-source="hm_summary" data-field="delay_p75_s" data-row="0">—</span>・P90 <span data-draw="d90" data-source="hm_summary" data-field="delay_p90_s" data-row="0">—</span>・P95 <span data-draw="d95" data-source="hm_summary" data-field="delay_p95_s" data-row="0">—</span>。只算完賽者的中位數，2019 是 3:33、2020 是 6:36、2025 是 5:58、2026 是 6:33，2026 跟 2020 差不多。</p>
+  <p class="note">P50 <span data-draw="d50" data-source="hm_summary" data-field="delay_p50_s" data-row="0">—</span>・P75 <span data-draw="d75" data-source="hm_summary" data-field="delay_p75_s" data-row="0">—</span>・P90 <span data-draw="d90" data-source="hm_summary" data-field="delay_p90_s" data-row="0">—</span>・P95 <span data-draw="d95" data-source="hm_summary" data-field="delay_p95_s" data-row="0">—</span>。只看完賽者時，等待中位數會不同。2019 是 3:33、2020 是 6:36、2025 是 5:58、2026 是 6:33，2026 跟 2020 差不多。</p>
  </div>
  <div class="card" id="h-c-flow" data-embeddable>
 <h2>起點每分鐘有多少人通過？</h2>
-  <p class="muted">鳴槍後每一分鐘踩過起點地墊的人數（長條），與累計已出發比例（線）。</p>
+  <p class="muted">長條按起點地墊感應時刻計算，折線是累計出發人數占起跑者的比例。</p>
   <div class="legend"><span><i style="background:var(--dash-c0)"></i>當分鐘出發人數</span><span><i style="background:var(--dash-c1)"></i>累計已出發</span></div>
   <div class="chart" data-draw="flow" data-source="hm_start_flow" role="img" aria-label="鳴槍後每分鐘通過起點人數與累計比例"></div>
 <p class="note">首分鐘有 1,793 人通過。鳴槍後第 5 至第 15 分鐘，每分鐘約 900–1,100 人。滿 15 分鐘時約 98.8% 已出發，18 分鐘後仍有紀錄。單靠流量無法判定瓶頸在哪裡。</p>
+<details class="dataRows"><summary>為什麼長條合計少了 11 人？</summary><p>16,736 筆起跑紀錄中，11 筆起點感應早於本圖採用的共同鳴槍時刻（07:00:01）。長條從鳴槍開始，合計 16,725 人。原始累計曲線另包含鳴槍前五分鐘內的 10 筆，另一筆早了 301 秒，超出範圍。無法據此認定搶跑。</p><p>等待時間圖對完賽者採用槍聲成績減晶片成績，因此這 11 筆仍可計入等待時間。</p></details>
  </div>
 </div>
 
@@ -888,11 +1033,11 @@ background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gr
 <h2>跨過起點後，前五公里多花了多久？</h2>
 <p class="muted">按 5–10 公里的每公里配速分組，每 10 秒一組。以同組前兩分鐘出發者的前五公里時間中位數為基準。線表示時間差中位數，色帶涵蓋中間一半的跑者。</p>
  <div class="chart" data-draw="congest" data-source="hm_congestion" role="img" aria-label="起跑延遲與前五公里多花的秒數"></div>
- <p class="swipe">表格可左右滑動 ↔</p>
+ <details class="dataRows"><summary>查看各等待組人數、前五公里多花時間與四分位數</summary><p class="swipe">表格可左右滑動 ↔</p>
  <div class="scroll"><table data-source="hm_congestion" data-row-key="delay_band">
   <thead><tr><th data-field="delay_band">起跑延遲</th><th data-field="n">納入比較人數</th><th data-field="lost_med_s">前 5 K 多花（中位數）</th><th data-field="lost_q25_s">25%</th><th data-field="lost_q75_s">75%</th></tr></thead>
   <tbody data-draw="congesttable"></tbody>
- </table></div>
+ </table></div></details>
 <p class="note">鳴槍八分鐘後出發的各組，前五公里比基準多花 1 分 25 秒至 1 分 46 秒。賽道擁擠與個人配速策略都可能影響結果。只比較分段可用且基準組至少有 20 人的紀錄，共 13,383 人，占完賽者 81.4%。</p>
 </div>
 
@@ -912,7 +1057,7 @@ background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gr
  </div>
 </div>
 
-<div class="cap" id="halfPacing">04　/　半馬後段跑得如何？</div><div class="card" id="h-c-sub90pace" data-embeddable>
+<div class="cap" id="halfPacing">05　/　半馬後段跑得如何？</div><div class="card" id="h-c-sub90pace" data-embeddable>
 <h2>半馬跑進 90 分鐘的組別，全程配速較穩定</h2>
  <p class="muted">依完賽時間分組。縱軸是每段配速 ÷ 自己全程平均配速（100% = 平均，越高越慢）。橘線是 Sub 90。</p>
  <div class="legend"><span><i style="background:var(--dash-c1)"></i>Sub 90</span><span><i style="background:var(--dash-c0)"></i>其他組（越淡越慢：1:30–1:45 → 2:30 以上）</span></div>
@@ -939,23 +1084,17 @@ background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gr
  <div class="chart" data-draw="profile" data-source="hm_pace_abs" role="img" aria-label="依完賽時間分組的每五公里配速"></div>
 </div>
 
-<div class="cap" id="halfHistory">05　/　兩屆完賽與配速</div><div class="tiles">
- <div class="card" id="h-t-fin" data-embeddable><div class="muted">完賽人數</div><div class="big" data-draw="t-fin" data-source="hm_summary" data-field="finishers" data-row="0">—</div><div class="muted">名單 <span data-draw="t-listed" data-source="hm_summary" data-field="listed" data-row="0">—</span> 人</div></div>
- <div class="card" id="h-t-sub90" data-embeddable><div class="muted">Sub 90（晶片 &lt; 1:30:00）</div><div class="big" data-draw="t-sub90" data-source="hm_summary" data-field="sub90_chip" data-row="0">—</div><div class="muted">占完賽者 <span data-draw="t-sub90s" data-source="hm_summary" data-field="sub90_share" data-row="0">—</span></div></div>
- <div class="card" id="h-t-dnf" data-embeddable><div class="muted">2026 年未完賽率</div><div class="big" data-draw="t-dnf" data-source="hm_summary" data-field="dnf_rate" data-row="0">—</div><div class="muted">未完賽 <span data-draw="t-dnfn" data-source="hm_summary" data-field="dnf" data-row="0">—</span> 人</div></div>
- <div class="card" id="h-t-delay" data-embeddable><div class="muted">槍聲到踩過起點（中位數）</div><div class="big" data-draw="t-delay" data-source="hm_summary" data-field="delay_p50_s" data-row="0">—</div><div class="muted">最慢的人 <span data-draw="t-delaymax" data-source="hm_summary" data-field="delay_max_s" data-row="0">—</span></div></div>
-</div>
-
+<div class="cap" id="halfHistory">06　/　兩屆完賽與配速</div>
 <div class="card" id="h-c-compare" data-embeddable>
 <h2>兩屆半馬的完賽時間與起跑等待</h2>
- <p class="muted">兩年用同一套算法。完賽時間是晶片時間，圖是每 5 分鐘一格的完賽者占比。</p>
+ <p class="muted">以晶片計時，每 5 分鐘一組。折線表示該組占當屆完賽者的比例。表內的時間差以分、秒表示，比率差以百分點表示。</p>
  <div class="legend"><span><i style="background:var(--dash-c0)"></i>2025</span><span><i style="background:var(--dash-c1)"></i>2026</span></div>
  <div class="chart" data-draw="cmphist" data-source="hm_compare_hist" role="img" aria-label="2025 與 2026 半馬完賽時間分布，各占當年完賽者比例"></div>
  <div class="scroll"><table data-source="hm_compare">
   <thead><tr><th>項目</th><th>2025</th><th>2026</th><th>差距</th></tr></thead>
   <tbody data-draw="cmptable"></tbody>
  </table></div>
- <p class="note">這是兩年全體跑者的比較，兩年的人不同，不能解讀成同一批人進步了多少。當天氣溫 2025 約 21°C（測站）、2026 約 15°C 且大雨（新聞報導），和全馬頁相同；資料分不出差距有多少來自天氣。未完賽率：2025 另有 99 人有過終點但沒有成績，沒有算進去；2026 路跑協會的未上架名單還沒出來，數字可能還會變；2025 半馬各點的官方關門時刻沒有找到，所以沒辦法判斷是否和關門寬嚴有關。起跑等待只計入有可用延遲紀錄的起跑者。占比與比率的差距單位是百分點，先相減再四捨五入。</p>
+ <p class="note">兩屆跑者不同，這些變化無法代表個人進步。當天氣溫 2025 約 21°C（測站）、2026 約 15°C 且大雨（新聞報導），和全馬頁相同；資料分不出差距有多少來自天氣。</p><details class="dataRows"><summary>兩屆比較的限制與分母</summary><p>計算未完賽率時，2025 年另有 99 人有過終點但沒有成績，沒有算進去；2026 路跑協會的未上架名單還沒出來，數字可能還會變；2025 半馬各點的官方關門時刻沒有找到，所以沒辦法判斷是否和關門寬嚴有關。起跑等待只計入有可用延遲紀錄的起跑者。占比與比率的差距單位是百分點，先相減再四捨五入。</p></details>
 </div>
 
 <div class="card" id="h-c-hist" data-embeddable>
@@ -966,17 +1105,16 @@ background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gr
 </div>
 
 <div class="card" id="h-c-sub90" data-embeddable>
- <h2>Sub 90：晶片 628 人，槍聲只剩 525 人</h2>
- <p class="muted">跑進 1 小時 30 分的完賽者，晶片時間與槍聲（大會成績）各算一次。</p>
- <div class="scroll"><table data-source="hm_summary" data-row-key="finishers">
-  <thead><tr><th data-field="finishers">完賽</th><th data-field="sub90_chip">Sub 90（晶片）</th><th data-field="sub90_share">占比</th><th data-field="sub90_gun">Sub 90（槍聲）</th><th data-field="sub90_chip_not_gun">只有晶片進 90</th><th data-field="sub90_m">男</th><th data-field="sub90_f">女</th><th data-field="sub100_share">1:40 內</th><th data-field="sub2h_share">2:00 內</th><th data-field="sub230_share">2:30 內</th></tr></thead>
+ <div id="h-t-sub90" data-embeddable><h2>半馬跑進 90 分鐘，晶片有 <span data-draw="t-sub90" data-source="hm_summary" data-field="sub90_chip" data-row="0">—</span> 人，槍聲有 525 人</h2><p>晶片跑進 90 分鐘的跑者占完賽者 <span data-draw="t-sub90s" data-source="hm_summary" data-field="sub90_share" data-row="0">—</span>。</p></div>
+ <div class="scroll"><table data-source="hm_summary" data-row-key="finishers" aria-label="2026 半馬各時間門檻與性別人數">
+  <thead><tr><th scope="col">2026 年半馬</th><th scope="col">人數或占比</th></tr></thead>
   <tbody data-draw="sub90table"></tbody>
  </table></div>
  <p class="note">「只有晶片進 90」是晶片時間在 1:30 內、但槍聲時間達到或超過 1:30 的人，起跑延遲吃掉了那段時間。全馬 2026 的 Sub 3 是 576 人，占完賽者約 7%；半馬 Sub 90 占比約 3.8%。男子冠軍 <span data-draw="k-wm" data-source="hm_summary" data-field="winner_m" data-row="0">—</span>，女子冠軍 <span data-draw="k-wf" data-source="hm_summary" data-field="winner_f" data-row="0">—</span>（晶片）。</p>
 </div>
 
 <div class="card" id="h-c-status" data-embeddable>
- <h2>名單去向</h2>
+ <h2>2026 年半馬名單的 <span data-draw="t-listed" data-source="hm_summary" data-field="listed" data-row="0">—</span> 筆紀錄</h2>
  <div class="legend"><span><i style="background:var(--dash-c0)"></i>完賽</span><span><i style="background:var(--cds-chart-status-critical)"></i>未完賽</span><span><i style="background:var(--cds-chart-muted)"></i>未起跑</span></div>
  <div class="rows" data-draw="status" data-source="hm_summary"></div>
  <p class="note">未起跑 <span data-draw="k-dns" data-source="hm_summary" data-field="dns" data-row="0">—</span> 人（名單的 <span data-draw="k-dnsr" data-source="hm_summary" data-field="dns_rate" data-row="0">—</span>）。槍聲成績超過 3 小時的完賽者有 <span data-draw="k-g3" data-source="hm_summary" data-field="gun_over_300" data-row="0">—</span> 人，最晚 <span data-draw="k-gmax" data-source="hm_summary" data-field="gun_max" data-row="0">—</span>。</p>
@@ -1168,7 +1306,7 @@ const one = (name, y, field, fmt) => dash.draw(name, el => val(el, () => ok('yea
 one('k-med26', 2026, 'med_min', hms); one('k-med18', 2018, 'med_min', hms);
 one('k-dnf19', 2019, 'dnf_rate', pct); one('k-dnf25', 2025, 'dnf_rate', pct);
 one('t-fin', 2026, 'finishers', v => d3.format(',')(v)); one('t-sub4', 2026, 'sub4', pct); one('t-sub4-18', 2018, 'sub4', pct);
-one('t-dnf', 2026, 'dnf_rate', pct); one('t-dnf25', 2025, 'dnf_rate', pct); one('k-dnf26', 2026, 'dnf_rate', pct); one('t-delay', 2026, 'delay_med_s', ms); one('t-delay90', 2026, 'delay_p90_s', ms);
+one('t-dnf', 2026, 'dnf_rate', pct); one('t-dnf25', 2025, 'dnf_rate', pct); one('k-dnf26', 2026, 'dnf_rate', pct); one('t-delay', 2026, 'delay_med_s', s=>ms(s).replaceAll(' ','')); one('t-delay90', 2026, 'delay_p90_s', s=>ms(s).replaceAll(' ',''));
 
 function tipper(el) {
   let t = el.querySelector('.tip');
@@ -1573,7 +1711,7 @@ const one = (name, field, fmt) => dash.draw(name, el => val(el, () => S() ? fmt(
 const n0 = v => d3.format(',')(v), txt = v => v;
 one('k-med', 'med_min', hms); one('k-sub90', 'sub90_chip', n0); one('k-d50', 'delay_p50_s', ms); one('k-d90', 'delay_p90_s', ms);
 one('t-fin', 'finishers', n0); one('t-listed', 'listed', n0); one('t-sub90', 'sub90_chip', n0); one('t-sub90s', 'sub90_share', pct);
-one('t-dnf', 'dnf_rate', pct); one('t-dnfn', 'dnf', n0); one('t-delay', 'delay_p50_s', ms); one('t-delaymax', 'delay_max_s', ms);
+one('t-dnf', 'dnf_rate', pct); one('t-dnfn', 'dnf', n0); one('t-delay', 'delay_p50_s', s=>ms(s).replaceAll(' ','')); one('t-delaymax', 'delay_max_s', s=>ms(s).replaceAll(' ',''));
 one('k-mm', 'med_m_min', hms); one('k-mf', 'med_f_min', hms); one('k-wm', 'winner_m', txt); one('k-wf', 'winner_f', txt);
 one('d50', 'delay_p50_s', ms); one('d75', 'delay_p75_s', ms); one('d90', 'delay_p90_s', ms); one('d95', 'delay_p95_s', ms);
 one('gunc', 'gun_clock', v => v && v.slice(0, 5).replace(/^7/, '07')); one('fgunc', 'full_gun_clock', v => v && v.slice(0, 5));
@@ -1638,7 +1776,7 @@ dash.draw('cmptable', el => {
   const num = v => sg(v) + n0(Math.abs(v)), pp = v => sg(v) + Math.abs(v * 100).toFixed(1), sec = v => sg(v) + mss(Math.abs(v)), dmin = (x, y) => sec(Math.round(y * 60) - Math.round(x * 60));
   for (const [lab, k, fmt, df] of [['名單人數', 'listed', n0, num], ['完賽人數', 'finishers', n0, num], ['完賽中位數', 'med_min', hms, dmin], ['男子中位數', 'med_m_min', hms, dmin], ['女子中位數', 'med_f_min', hms, dmin],
     ['Sub 90 人數', 'sub90_chip', n0, num], ['Sub 90 占比', 'sub90_share', pct, pp], ['2 小時內占比', 'sub2h_share', pct, pp], ['10 K 後比前 10 K 快的人', 'neg_share', pct, pp],
-    ['起跑等待中位數', 'delay_p50_s', mss, sec], ['起跑等待最久 10% 超過', 'delay_p90_s', mss, sec], ['等 10 分鐘以上的人', 'wait10_share', pct, pp],
+    ['起跑等待中位數', 'delay_p50_s', mss, sec], ['等待時間第 90 百分位', 'delay_p90_s', mss, sec], ['等 10 分鐘以上的人', 'wait10_share', pct, pp],
     ['未完賽率', 'dnf_rate', pct, pp], ['未起跑率', 'dns_rate', pct, pp], ['槍聲超過 3 小時完賽', 'gun_over_300', n0, num]]) {
     const tr = document.createElement('tr');
     for (const v of [lab, fmt(a[k]), fmt(b[k]), df === dmin ? dmin(a[k], b[k]) : df(b[k] - a[k])]) { const td = document.createElement('td'); td.textContent = v; tr.appendChild(td); }
@@ -1648,11 +1786,17 @@ dash.draw('cmptable', el => {
 
 dash.draw('sub90table', el => {
   el.replaceChildren(); const s = S(); if (!s) return;
-  const tr = document.createElement('tr'); tr.dataset.key = String(s.finishers);
-  for (const [k, fmt] of [['finishers', n0], ['sub90_chip', n0], ['sub90_share', pct], ['sub90_gun', n0], ['sub90_chip_not_gun', n0], ['sub90_m', n0], ['sub90_f', n0], ['sub100_share', pct], ['sub2h_share', pct], ['sub230_share', pct]]) {
-    const td = document.createElement('td'); td.textContent = fmt(s[k]); tr.appendChild(td);
+  const metrics=[
+    ['完賽人數','finishers',n0],['晶片破 90 分','sub90_chip',n0],['晶片破 90 分占比','sub90_share',pct],
+    ['槍聲破 90 分','sub90_gun',n0],['僅晶片破 90 分','sub90_chip_not_gun',n0],
+    ['男子晶片破 90 分','sub90_m',n0],['女子晶片破 90 分','sub90_f',n0],
+    ['晶片跑進 1:40 占比','sub100_share',pct],['晶片跑進 2:00 占比','sub2h_share',pct],['晶片跑進 2:30 占比','sub230_share',pct]
+  ];
+  for(const [name,key,fmt] of metrics){
+    const tr=el.insertRow(),th=document.createElement('th');
+    th.scope='row';th.textContent=name;tr.appendChild(th);
+    const cell=tr.insertCell();cell.dataset.field=key;cell.textContent=fmt(s[key])
   }
-  el.appendChild(tr);
 });
 
 dash.draw('delay', el => {
@@ -1662,7 +1806,7 @@ dash.draw('delay', el => {
   const x = d3.scaleLinear([0, 1170], [0, f.iw]), y = d3.scaleLinear([0, d3.max(d, r => r.n) * 1.1], [f.ih, 0]);
   axes(f, x, y, v => (v / 60) + ' 分', d3.format(','), d3.range(0, 1200, f.iw < 360 ? 300 : 180));
   const bw = Math.max(1, x(30) - x(0) - 1);
-  f.g.selectAll('rect.b').data(d).join('rect').attr('class', 'b').attr('x', r => x(r.b)).attr('width', bw).attr('y', r => y(r.n)).attr('height', r => f.ih - y(r.n)).style('fill', C(0));
+  f.g.selectAll('rect.b').data(d).join('rect').attr('class', 'b').attr('x', r => x(r.b)).attr('width', bw).attr('y', r => y(r.n)).attr('height', r => f.ih - y(r.n)).style('fill', r=>r.b>=600?'var(--p1)':C(0));
   const s = S();
   for (const [k, lab] of [['delay_p50_s', 'P50'], ['delay_p90_s', 'P90']]) {
     f.g.append('line').attr('x1', x(s[k])).attr('x2', x(s[k])).attr('y1', 0).attr('y2', f.ih).style('stroke', 'var(--color-fg-muted)').style('stroke-dasharray', '4 3');
@@ -2492,4 +2636,90 @@ syncFull('full');schedule('hm');restore();
 window.addEventListener('hashchange',restore);
 })();
 
+</script><script>
+/* Keep the ten editions on the same denominator as the original annual bars. */
+(()=>{
+ const $=id=>document.getElementById(id);
+ const data=R.data.yearly.slice().sort((a,b)=>a.year-b.year);
+ const num=n=>n.toLocaleString('zh-TW'),pct=v=>(v*100).toFixed(1)+'%';
+ const wins=d=>Math.round(d.sub4*d.finishers);
+ // The four headline rows use the same edition aggregates as the detailed comparison.
+ const [a,b]=R.data.hm_compare;
+ const clock=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+ const duration=s=>Math.floor(s/3600)+':'+String(clock(s%3600)).padStart(5,'0');
+ const signed=(v,format)=>(v<0?'−':v>0?'+':'')+format(Math.abs(v));
+ const gap=v=>(v*100).toFixed(1);
+ const headline=[
+  ['delay_p50_s',v=>v,clock,clock],['wait10_share',v=>v,pct,gap],
+  ['med_min',v=>Math.round(v*60),duration,clock],['sub2h_share',v=>v,pct,gap]
+ ];
+ headline.forEach(([key,convert,fmt,delta],i)=>{
+  const row=$('halfSnapshot').querySelector('tbody').rows[i],old=convert(a[key]),now=convert(b[key]);
+  row.cells[1].textContent=fmt(old);row.cells[2].textContent=fmt(now);
+  row.cells[3].textContent=signed(now-old,delta)
+ });
+ const host=$('fullLine'),table=$('fullCounts'),plot=$('fullTrend');
+ let selected=data.length-1;
+ const rows=table.querySelector('tbody');
+ for(const d of data){
+  const tr=rows.insertRow(),yr=document.createElement('th');
+  yr.scope='row';yr.textContent=d.year;tr.appendChild(yr);
+  for(const value of [num(d.finishers),num(wins(d)),pct(d.sub4)])tr.insertCell().textContent=value
+ }
+ function mark(i){
+  selected=i;
+  const d=data[i],label=d.year+' 年',text=num(wins(d))+' / '+num(d.finishers)+' 人';
+  host.setAttribute('aria-valuenow',d.year);
+  host.setAttribute('aria-valuetext',label+'，'+text+'，破四率 '+pct(d.sub4));
+  $('yearFocus').innerHTML='<b>'+label+'</b><strong>'+pct(d.sub4)+'</strong><span>'+text+'</span>';
+  Array.from(rows.rows).forEach((r,j)=>r.setAttribute('aria-current',String(j===i)));
+  d3.select(host).selectAll('.yrDot').attr('r',(_,j)=>j===i?6:4)
+    .style('fill',(_,j)=>j===i?'var(--md-primary)':'var(--md-card)')
+ }
+ function render(){
+  const w=host.clientWidth;if(!w)return;
+  const small=w<530,H=small?212:246,x0=small?38:48,x1=w-(small?23:34),base=H-30;
+  const x=d3.scaleLinear([2017,2026],[x0,x1]),y=d3.scaleLinear([.2,.6],[base,21]);
+  host.replaceChildren();
+  const svg=d3.select(host).append('svg').attr('height',H).attr('aria-hidden','true');
+  function line(xa,xb,ya,yb,c){return svg.append('line').attr('x1',xa).attr('x2',xb).attr('y1',ya).attr('y2',yb).style('stroke',c)}
+  function tag(px,py,str,anchor='middle',cls=''){
+   return svg.append('text').attr('x',px).attr('y',py).attr('text-anchor',anchor).attr('class',cls).text(str)
+  }
+  for(const t of [.2,.3,.4,.5,.6]){
+   const ref=t===.5;
+   line(x0,x1,y(t),y(t),ref?'var(--dim)':'var(--line)').attr('stroke-dasharray',ref?'5 4':null);
+   tag(x0-8,y(t)+4,Math.round(t*100)+'%','end',ref?'yrLabel':'')
+  }
+  const years=small?[2017,2020,2022,2024,2026]:data.map(d=>d.year);
+  for(const yr of years)tag(x(yr),H-7,yr,'middle',yr===2026?'yrLabel':'');
+  svg.append('path').datum(data).attr('d',d3.line().x(d=>x(d.year)).y(d=>y(d.sub4)))
+     .style('fill','none').style('stroke','var(--md-primary)').attr('stroke-width',2.8).attr('stroke-linejoin','round');
+  svg.selectAll('circle').data(data).join('circle').attr('class','yrDot')
+     .attr('cx',d=>x(d.year)).attr('cy',d=>y(d.sub4)).style('stroke','var(--md-primary)').attr('stroke-width',2.3);
+  for(const year of [2017,2022,2026]){
+   const d=data.find(v=>v.year===year),offset=year===2022?-4:0;
+   tag(x(year)+offset,y(d.sub4)+(year===2017?24:year===2022?-20:28),pct(d.sub4),
+    year===2017?'start':year===2026?'end':'middle','yrFocus')
+  }
+  const step=(x1-x0)/9;
+  svg.selectAll('rect').data(data).join('rect').attr('class','yrCursor').attr('x',d=>x(d.year)-step/2)
+   .attr('width',step).attr('height',H)
+   .on('click pointerdown',(e,d)=>mark(data.indexOf(d)))
+   .on('pointerenter',(e,d)=>{if(e.pointerType==='mouse')mark(data.indexOf(d))});
+  mark(selected)
+ }
+ host.onkeydown=e=>{
+  const next={ArrowRight:selected+1,ArrowUp:selected+1,ArrowLeft:selected-1,ArrowDown:selected-1,Home:0,End:data.length-1}[e.key];
+  if(Number.isInteger(next)){e.preventDefault();mark(Math.max(0,Math.min(data.length-1,next)))}
+ };
+ for(const button of document.querySelectorAll('[data-overview]'))button.onclick=()=>{
+  const trend=button.dataset.overview==='fullTrend';
+  plot.hidden=!trend;table.hidden=trend;
+  for(const b of document.querySelectorAll('[data-overview]'))b.setAttribute('aria-pressed',String(b===button));
+  if(trend)render()
+ };
+ mark(selected);render();
+ new ResizeObserver(()=>{if(!plot.hidden&&host.clientWidth)render()}).observe(host);
+})();
 </script></body></html>
