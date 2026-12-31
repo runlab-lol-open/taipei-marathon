@@ -2228,7 +2228,8 @@ show(true);const watch=new ResizeObserver(draw);watch.observe(document.querySele
 }</script><script>
 // Conservative calculator guard in seconds/km. Never filter historical records.
 const MIN_PACE_SECONDS=120;
-const enoughTime=(seconds,km)=>seconds>=Math.ceil(MIN_PACE_SECONDS*km);
+const minimumSeconds=km=>Math.ceil(MIN_PACE_SECONDS*km);
+const enoughTime=(seconds,km)=>seconds>=minimumSeconds(km);
 const paceWarning='時間不足。要達標需快於每公里 2 分鐘，超出試算範圍。';
 (()=>{
 // Per minute: known, finished, wins for five goals, median, negative, Q1, Q3, eight bins.
@@ -2412,7 +2413,7 @@ function chart(){
 }
 function draw(){
  clocks();
- const elapsed=readTime(),minimum=state.km*MIN_PACE_SECONDS;
+ const elapsed=readTime(),minimum=minimumSeconds(state.km);
  const invalid=elapsed<minimum||elapsed>=14400;
  hp('Time').setAttribute('aria-invalid',String(invalid));
  hp('Error').textContent=invalid?state.km+' 公里請輸入 '+time(minimum)+' 至 3:59:59。試算最快採每公里 2 分鐘。'+
@@ -2478,14 +2479,15 @@ function setManual(reused=false){
 
 function checkpoint(reset=false){
  const {goal,half,year}=plan(),m=Math.floor(half/60),dist=val('rgDist');
+ const leg=dist-21.0975,minimum=minimumSeconds(leg),earliest=half+minimum;
  const rows=joint[[year,m,dist]]||[],slot=3+(goal-180)/30;
  if(reset){
   manual=carried=false;
-  const projection=half+(dist-21.0975)*(goal*60-1-half)/21.0975;
+  const projection=half+leg*(goal*60-1-half)/21.0975;
   const suggested=Math.floor(projection/60);
   const closest=rows.reduce((best,r)=>!best||Math.abs(r[0]-suggested)<Math.abs(best[0]-suggested)?r:best,null);
   const defaultMin=closest?closest[0]:suggested;
-  $('rgAt').value=clock(Math.max(half+1,defaultMin*60))
+  $('rgAt').value=clock(Math.max(earliest,defaultMin*60))
  }
  const t=read($('rgAt').value),minute=Math.floor(t/60),left=goal*60-t-1;
  $('rgHeading').textContent='同一分鐘過半程，到了 '+dist+' 公里差多少？';
@@ -2493,8 +2495,11 @@ function checkpoint(reset=false){
  $('rgPlot').replaceChildren();
  $('rgCarry').textContent=carried?'後段時間沿用先前輸入。請確認 '+dist+' 公里的累計時間是否適用。':'';
  $('rgCarry').className=carried?'rgCall':'';
- $('rgAt').setAttribute('aria-invalid',String(t<=half));
- if(t<=half){$('rgNow').textContent='請輸入晚於半程的累計時間，例如 '+clock(half+1800)+'。';return}
+ $('rgAt').setAttribute('aria-invalid',String(t<earliest));
+ if(t<earliest){
+  $('rgNow').textContent='半程用時 '+clock(half)+'。從半程到 '+dist+' 公里，按每公里 2 分鐘的試算下限，至少需要 '+clock(minimum)+'。請輸入 '+clock(earliest)+' 或更晚的累計時間。';
+  return
+ }
  const match=rows.find(r=>r[0]===minute),km=Number((42.195-dist).toFixed(3));
  $('rgNow').innerHTML='<div class="rgCall">'+(enoughTime(left,km)?'剩下 '+km+' 公里，還能用 <b>'+clock(left)+'</b>。手錶整秒配速最慢 <b>'+pace(left,km)+' / km</b>。':left<=0?'時間不足，已無剩餘時間。':paceWarning)+'</div>'+
  (match?'<p>這一分鐘有 '+match[1]+' 人次通過，'+match[slot]+' 人次達標（<b>'+rate(match[slot],match[1])+'</b>）'+(match[2]?'。分母含 '+match[2]+' 人次未完賽':'')+'。</p>':'<p>這一分鐘樣本不足，試試九屆合計或相鄰分鐘。</p>');
@@ -2574,10 +2579,12 @@ function shareUrl(id){
  const p=new URLSearchParams(),u=new URL(location.href);u.search='';
  if(['budget','progressRun','first90','bdMore'].includes(id)){
   const {goal,year,half}=plan(),n=window.fadePlan();
-  const obj={goal,year,half,dist:val('rgDist'),at:read($('rgAt').value),lo:n.lo,hi:n.hi,cut:n.cut,
+  const obj={goal,year,half,dist:val('rgDist'),lo:n.lo,hi:n.hi,cut:n.cut,
    finish:+$('nfFinished').checked,sheet:+$('fmTable').open,
    mode:$('rgMode').value,wait:val('rgWait'),threshold:parseInt($('bdCut').value),reverse:$('bdReverse').valueAsNumber,prev:+$('bdPrev').checked};
-  obj.manual=+manual;if(carried)obj.carried=1;
+  if($('rgAt').getAttribute('aria-invalid')!=='true'){
+   obj.at=read($('rgAt').value);obj.manual=+manual;if(carried)obj.carried=1
+  }
   const hit=$('bdHeat').querySelector('[aria-pressed=true]');
   if(hit)obj.heat=hit.value;
   for(const [k,v] of Object.entries(obj))p.set(k,v)
@@ -2628,7 +2635,7 @@ function restore(){
     locked=true;try{window.fadeLoad(goal,year,l,h,integer(p,'cut',0,2,1))}finally{locked=false}
     if(l!==Math.floor(half/60)||h-l!==1)$('rgLinkNote').textContent='沿用分享的目標、年份與半程區間。';
    }
-   const a=integer(p,'at',half+1,35999,0);if(a){
+   const a=integer(p,'at',1,35999,0);if(a){
     $('rgAt').value=clock(a);
     if(p.get('manual')==='0')checkpoint();else setManual(p.get('carried')==='1')
    }else checkpoint(true)
